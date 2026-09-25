@@ -2,8 +2,6 @@
 
 If you like this work, give it a star⭐.
 
-![Portfolio homepage preview](./public/readme/portfolio-homepage-preview.png)
-
 ## 🛠 Installation & Set Up
 
 First, run the development server:

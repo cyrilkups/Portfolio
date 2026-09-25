@@ -758,8 +758,13 @@ export const PROJECTS: IProject[] = [
 export const MY_EXPERIENCE: IExperience[] = [
     {
         title: 'Software Engineering Intern',
-        company: 'Datadog Inc.',
+        company: 'Datadog ',
         duration: 'May 2026 - August 2026',
+    },
+    {
+        title: 'Co-founder',
+        company: 'Campus Hustle',
+        duration: 'May 2025 - Present',
     },
     {
         title: 'AR/VR Designer & Developer',

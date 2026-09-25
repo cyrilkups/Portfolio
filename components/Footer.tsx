@@ -1,5 +1,6 @@
 import { GENERAL_INFO, SOCIAL_LINKS } from '@/lib/portfolio-content';
 import { Icon } from '@iconify/react';
+import GithubContributions from './GithubContributions';
 
 const Footer = async () => {
     try {
@@ -14,6 +15,7 @@ const Footer = async () => {
 
     return (
         <footer className="text-center pb-5" id="contact">
+            <GithubContributions />
             <div className="container">
                 <p className="text-lg">Have a project in mind?</p>
                 <a
