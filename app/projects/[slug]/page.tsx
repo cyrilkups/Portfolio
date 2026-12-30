@@ -54,7 +54,7 @@ export const generateMetadata = async ({
             PROJECT_DESCRIPTION_MAX_LENGTH,
         ),
         alternates: {
-            canonical: `https://me.toinfinite.dev/projects/${project.slug}`,
+            canonical: `/projects/${project.slug}`,
         },
     };
 };
