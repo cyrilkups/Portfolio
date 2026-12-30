@@ -63,8 +63,9 @@ const Banner = () => {
 
                             {/* Right block: Technical / Product Manager */}
                             <div className="flex flex-col items-center md:items-start text-center md:text-left">
-                                <span className="leading-none block text-primary">
-                                    Technical
+                                <span className="leading-none block">
+                                    <span className="text-primary">Technic</span>
+                                    <span className="text-foreground">al</span>
                                 </span>
                                 <span className="leading-none block">
                                     <span className="text-primary">

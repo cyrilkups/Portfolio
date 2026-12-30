@@ -185,12 +185,10 @@ function joinIfPresent(values: Array<string | undefined | null>) {
 }
 
 function getSentences(value: string) {
-    return (
-        sanitizePlainText(value)
-            .match(/[^.!?]+[.!?]*/g)
-            ?.map((sentence) => sentence.trim())
-            .filter(Boolean) ?? []
-    );
+    // Split only before a space, so "Node.js" and "3.94" stay whole.
+    return sanitizePlainText(value)
+        .split(/(?<=[.!?])\s+/)
+        .filter(Boolean);
 }
 
 function toShortAnswer(...parts: string[]) {
@@ -210,10 +208,17 @@ function stackSummary() {
         .join(' ');
 }
 
+// "..." marks a company that hasn't been announced, so leave it out of sentences.
+function roleLabel(experience: (typeof MY_EXPERIENCE)[number]) {
+    return experience.company === '...'
+        ? experience.title
+        : `${experience.title} at ${experience.company.trim()}`;
+}
+
 function experienceSummary() {
     return MY_EXPERIENCE.map(
         (experience) =>
-            `${experience.title} at ${experience.company} (${experience.duration})`,
+            `${roleLabel(experience)} (${experience.duration})`,
     ).join(' ');
 }
 
@@ -660,9 +665,9 @@ const EDUCATION_DETAIL_ENTRIES: MatchableKnowledgeEntry[] = [
 const EXPERIENCE_ENTRIES: MatchableKnowledgeEntry[] = MY_EXPERIENCE.map(
     (experience) => ({
         id: `experience-${normalizeText(`${experience.title}-${experience.company}`).replace(/\s+/g, '-')}`,
-        title: `${experience.title} at ${experience.company}`,
+        title: roleLabel(experience),
         plainText: sanitizePlainText(
-            `${experience.title} at ${experience.company}. Duration: ${experience.duration}. ${
+            `${roleLabel(experience)}. ${experience.details ?? ''} Duration: ${experience.duration}. ${
                 experience.url
                     ? 'There is an external link available for this experience.'
                     : 'This role is summarized in the experience section of the site.'
@@ -672,12 +677,17 @@ const EXPERIENCE_ENTRIES: MatchableKnowledgeEntry[] = MY_EXPERIENCE.map(
             experience.title,
             experience.company,
             experience.duration,
+            ...(experience.aliases ?? []),
             'experience',
             'role',
         ],
         label: 'My Experience',
         href: '/#my-experience',
-        aliases: [experience.title, experience.company],
+        aliases: [
+            experience.title,
+            experience.company,
+            ...(experience.aliases ?? []),
+        ].filter((alias) => alias !== '...'),
         kind: 'experience-detail',
         externalHref: experience.url,
     }),
@@ -1260,13 +1270,17 @@ function getPortfolioAnswerForEntry(
 
     if (primaryEntry.id === 'experience') {
         const experiencePreview = MY_EXPERIENCE.slice(0, 3)
-            .map((experience) => `${experience.title} at ${experience.company}`)
+            .map(roleLabel)
             .join(', ');
 
         return toShortAnswer(
             `Cyril's experience includes ${experiencePreview}.`,
             'His work blends software development, systems thinking, and product execution.',
         );
+    }
+
+    if (primaryEntry.id.startsWith('experience-')) {
+        return primaryEntry.plainText;
     }
 
     if (primaryEntry.id === 'journey') {
@@ -1923,7 +1937,55 @@ function buildRedirectPlan(): PortfolioChatPlan {
     };
 }
 
+// Everything the model may say about Cyril. The whole site is small enough to
+// send with each question, which beats guessing which part is relevant.
+function buildFactSheet(): PortfolioKnowledgeEntry {
+    const facts = [
+        `Name: ${GENERAL_INFO.fullName}. Email: ${GENERAL_INFO.email}.`,
+        `About: ${ABOUT_ME_CONTENT.summary}`,
+        ...HERO_STAT_ENTRIES.map((entry) => entry.plainText),
+        `Experience: ${MY_EXPERIENCE.map(
+            (experience) =>
+                `${roleLabel(experience)} (${experience.duration}). ${experience.details ?? ''}`,
+        ).join(' ')}`,
+        `Education: ${EDUCATION.degree} with a ${EDUCATION.minor} at ${EDUCATION.school}, ${EDUCATION.location}. GPA ${EDUCATION.gpa}. Coursework: ${EDUCATION.coursework.join(', ')}. Awards: ${EDUCATION.awards.join(', ')}. Activities: ${EDUCATION.activities
+            .map((activity) => `${activity.name} ${activity.role}`.trim())
+            .join(', ')}.`,
+        stackSummary(),
+        ...PROJECT_ENTRIES.map((entry) => `Project: ${entry.plainText}`),
+        `Milestones: ${JOURNEY_ITEMS.map(
+            (item) =>
+                `${item.name}, ${item.organization}: ${item.description}`,
+        ).join(' ')}`,
+        `Interests: ${OUTSIDE_WORK_INTERESTS.map((interest) => interest.title).join(', ')}.`,
+    ];
+
+    return {
+        id: 'fact-sheet',
+        title: 'Portfolio facts',
+        plainText: sanitizePlainText(facts.join('\n')),
+        label: 'Portfolio',
+        href: '/',
+    } as PortfolioKnowledgeEntry;
+}
+
 export function getPortfolioChatPlan(query: string): PortfolioChatPlan {
+    const trimmedQuery = query.trim();
+
+    // Empty messages and greetings get an instant reply. Everything else goes
+    // to the model, with the matched answer kept as the fallback.
+    if (!trimmedQuery || isGreetingOnly(trimmedQuery)) {
+        return getLocalChatPlan(trimmedQuery);
+    }
+
+    return {
+        ...getLocalChatPlan(trimmedQuery),
+        contextEntries: [buildFactSheet()],
+        shouldUseModel: true,
+    };
+}
+
+function getLocalChatPlan(query: string): PortfolioChatPlan {
     const trimmedQuery = query.trim();
 
     if (!trimmedQuery) {

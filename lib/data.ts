@@ -758,15 +758,20 @@ export const MY_EXPERIENCE: IExperience[] = [
         title: 'Incoming Software Engineering Intern',
         company: '...',
         duration: 'June 2027 - August 2027',
+        details: 'The company has not been announced on the site.',
+        aliases: ['incoming', 'interning', 'next internship', 'summer 2027'],
     },
     {
         title: 'Open Source Contributor',
         company: 'Google Comprehensive Rust',
         duration: 'Oct 2026 - Present',
+        aliases: ['comprehensive rust', 'open source'],
+        details:
+            'Built an inline Python CI check to ensure translation files and YAML language labels stay in sync across 21 languages. Automated label validation with GitHub Actions to flag missing or extra entries and handle hyphenated language codes.',
     },
     {
         title: 'Software Engineering Intern',
-        company: 'Datadog ',
+        company: 'Datadog',
         duration: 'May 2026 - August 2026',
     },
     {
