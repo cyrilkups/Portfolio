@@ -13,6 +13,7 @@ import PreloaderWrapper from '../components/PreloaderWrapper';
 import StickyEmail from './_components/StickyEmail';
 import PortfolioChat from '@/components/portfolio-chat/PortfolioChat';
 import { PortfolioChatProvider } from '@/components/portfolio-chat/PortfolioChatProvider';
+import { SITE_URL } from '@/lib/site';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import Script from 'next/script';
 
@@ -31,6 +32,7 @@ const robotoFlex = Roboto_Flex({
 });
 
 export const metadata: Metadata = {
+    metadataBase: new URL(SITE_URL),
     title: 'kups.dev',
     description: 'Personal portfolio of Cyril Kups',
     icons: {
