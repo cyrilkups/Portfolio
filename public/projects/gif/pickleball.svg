@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .paddle { transform-origin: 190px 520px; animation: swing 1.6s ease-in-out infinite; }
+    .ball { animation: bounce 1.6s ease-in-out infinite; }
+    @keyframes swing { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+    @keyframes bounce { 0%, 100% { transform: translate(30px, -40px); } 50% { transform: translate(-20px, 10px); } }
+    @media (prefers-reduced-motion: reduce) { .paddle, .ball { animation: none; } }
+  </style>
+  <g class="paddle">
+    <g transform="rotate(35 260 320)">
+      <rect x="160" y="100" width="200" height="300" rx="80" stroke="#000"/>
+      <rect x="200" y="140" width="120" height="220" rx="50" stroke="#3cc"/>
+      <path d="M232 400v130a12 12 0 0 0 12 12h32a12 12 0 0 0 12-12V400" stroke="#000"/>
+      <path d="M232 450l56 24M232 490l56 24" stroke="#3cc"/>
+    </g>
+  </g>
+  <g class="ball">
+    <circle cx="470" cy="240" r="80" stroke="#000"/>
+    <g fill="#3cc">
+      <circle cx="470" cy="196" r="13"/>
+      <circle cx="430" cy="232" r="13"/>
+      <circle cx="510" cy="232" r="13"/>
+      <circle cx="448" cy="279" r="13"/>
+      <circle cx="494" cy="279" r="13"/>
+      <circle cx="470" cy="241" r="13"/>
+    </g>
+  </g>
+</svg>

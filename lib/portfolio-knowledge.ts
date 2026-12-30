@@ -256,7 +256,7 @@ const HERO_ENTRIES: MatchableKnowledgeEntry[] = [
         id: 'hero-intro',
         title: 'Hero Intro',
         plainText: sanitizePlainText(
-            "Cyril is a software developer and technical product manager. The hero section highlights 2+ years of experience, 15+ completed projects, and 4K+ hours worked. The primary call to action is the hire me resume link.",
+            "Cyril is a software developer and technical product manager. The hero section highlights 3+ years of experience, 25+ completed projects, and 7K+ hours worked. The primary call to action is the hire me resume link.",
         ),
         keywords: [
             'hero',
@@ -284,14 +284,14 @@ const HERO_STAT_ENTRIES: MatchableKnowledgeEntry[] = [
         id: 'hero-years-experience',
         title: 'Years of Experience',
         plainText:
-            'Cyril highlights 2+ years of experience in the hero section of the site.',
-        keywords: ['years of experience', '2+ years', 'experience'],
+            'Cyril highlights 3+ years of experience in the hero section of the site.',
+        keywords: ['years of experience', '3+ years', 'experience'],
         label: 'Hero',
         href: '/#banner',
         aliases: [
             'how many years of experience',
-            '2 years experience',
-            '2+ years',
+            '3 years experience',
+            '3+ years',
         ],
         kind: 'hero-stat',
     },
@@ -299,14 +299,14 @@ const HERO_STAT_ENTRIES: MatchableKnowledgeEntry[] = [
         id: 'hero-completed-projects',
         title: 'Completed Projects',
         plainText:
-            'The hero section highlights 15+ completed projects across Cyril\'s portfolio.',
-        keywords: ['completed projects', '15+ projects', 'projects'],
+            'The hero section highlights 25+ completed projects across Cyril\'s portfolio.',
+        keywords: ['completed projects', '25+ projects', 'projects'],
         label: 'Hero',
         href: '/#banner',
         aliases: [
             'how many projects',
             'completed projects',
-            '15+ completed projects',
+            '25+ completed projects',
         ],
         kind: 'hero-stat',
     },
@@ -314,11 +314,11 @@ const HERO_STAT_ENTRIES: MatchableKnowledgeEntry[] = [
         id: 'hero-hours-worked',
         title: 'Hours Worked',
         plainText:
-            'The hero section highlights 4K+ hours worked across Cyril\'s experience.',
-        keywords: ['hours worked', '4k+ hours', 'hours'],
+            'The hero section highlights 7K+ hours worked across Cyril\'s experience.',
+        keywords: ['hours worked', '7k+ hours', 'hours'],
         label: 'Hero',
         href: '/#banner',
-        aliases: ['how many hours', '4k hours', 'hours worked'],
+        aliases: ['how many hours', '7k hours', 'hours worked'],
         kind: 'hero-stat',
     },
 ];
@@ -1186,15 +1186,15 @@ function getPortfolioAnswerForEntry(
 
     if (primaryEntry.id === 'hero-intro') {
         if (/years of experience|experience/.test(normalizedQuery)) {
-            return 'Cyril highlights 2+ years of experience in the hero section of the portfolio.';
+            return 'Cyril highlights 3+ years of experience in the hero section of the portfolio.';
         }
 
         if (/completed projects|projects/.test(normalizedQuery)) {
-            return "The hero section highlights 15+ completed projects across Cyril's portfolio.";
+            return "The hero section highlights 25+ completed projects across Cyril's portfolio.";
         }
 
         if (/hours worked|hours/.test(normalizedQuery)) {
-            return "The hero section highlights 4K+ hours worked across Cyril's experience.";
+            return "The hero section highlights 7K+ hours worked across Cyril's experience.";
         }
 
         if (/resume|hire me|cv/.test(normalizedQuery)) {
@@ -1253,8 +1253,8 @@ function getPortfolioAnswerForEntry(
         }
 
         return toShortAnswer(
-            `Cyril's stack includes React, Tailwind CSS, TypeScript, JavaScript, Node.js, Kotlin, PostgreSQL, MongoDB, AWS, and Kafka.`,
-            'He also works with Figma, Cloudflare, GitHub Copilot, Amazon Q Developer, and other product and engineering tools.',
+            `Cyril's stack includes React, Tailwind CSS, TypeScript, JavaScript, Node.js, Kotlin, PostgreSQL, MongoDB, AWS, GCP, and Kafka.`,
+            'He also works with Figma, Cloudflare, Claude, Codex, GitHub Copilot, Amazon Q Developer, and other product and engineering tools.',
         );
     }
 
