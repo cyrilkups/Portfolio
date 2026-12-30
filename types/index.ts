@@ -30,6 +30,10 @@ export interface IExperience {
     company: string;
     duration: string;
     url?: string;
+    // Told to the portfolio chat only; not shown on the page.
+    details?: string;
+    // Other words visitors might use when asking the chat about this role.
+    aliases?: string[];
 }
 
 export interface ChatReference {
