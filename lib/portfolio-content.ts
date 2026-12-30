@@ -166,6 +166,7 @@ export const JOURNEY_ITEMS: JourneyItem[] = [
 
 type OutsideWorkIconKey =
     | 'trophy'
+    | 'circle-dot'
     | 'waves'
     | 'music'
     | 'cpu'
@@ -180,6 +181,12 @@ interface OutsideWorkInterest {
 }
 
 export const OUTSIDE_WORK_INTERESTS: OutsideWorkInterest[] = [
+    {
+        title: 'Pickleball',
+        imageSrc: '/projects/gif/pickleball.svg',
+        iconKey: 'circle-dot',
+        isGif: true,
+    },
     {
         title: 'Volleyball',
         imageSrc: '/projects/gif/volleyball_6450964.gif',

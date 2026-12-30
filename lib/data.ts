@@ -48,7 +48,8 @@ export const MY_STACK = {
         { name: 'NumPy', icon: 'logos:numpy' },
     ],
     tools: [
-        { name: 'Claude AI', icon: 'simple-icons:anthropic' },
+        { name: 'Claude', icon: 'logos:claude-icon' },
+        { name: 'Codex', icon: 'simple-icons:openai' },
         { name: 'Amazon Q Developer', icon: 'logos:aws' },
         { name: 'GitHub Copilot', icon: 'logos:github-copilot' },
         { name: 'Kafka', icon: 'logos:kafka-icon' },
@@ -56,6 +57,7 @@ export const MY_STACK = {
         { name: 'Figma', icon: 'logos:figma' },
         { name: 'Jira', icon: 'logos:jira' },
         { name: 'AWS', icon: 'logos:aws' },
+        { name: 'GCP', icon: 'logos:google-cloud' },
         { name: 'Cloudflare', icon: 'logos:cloudflare-icon' },
         { name: 'SketchUp', icon: 'simple-icons:sketchup' },
         { name: 'Enscape', icon: '/logo/enscape.png', isImage: true },
@@ -371,9 +373,7 @@ export const PROJECTS: IProject[] = [
             <li>✅ 22% reduction in false negatives</li>
             <li>✅ Detects emerging fraud patterns missed by baseline models</li>
             <li>✅ Produces audit-ready reason codes for analysts</li>
-        </ul><br/>
-        
-        <p style="text-decoration: underline; text-decoration-color: #3b82f6; text-underline-offset: 4px;">Follow GitHub repo instructions to install plugin</p>
+        </ul>
         `,
     },
     {
@@ -452,9 +452,7 @@ export const PROJECTS: IProject[] = [
             <li>✅ Reduced spec-change churn and early-phase misunderstandings</li>
             <li>✅ Enabled standardized spec reviews across multiple contributors</li>
             <li>✅ Created a workflow that scales to teams, not individuals</li>
-        </ul><br/>
-        
-        <p style="text-decoration: underline; text-decoration-color: #3b82f6; text-underline-offset: 4px;">Follow GitHub repo instructions to install plugin</p>
+        </ul>
         `,
     },
     {
@@ -636,7 +634,7 @@ export const PROJECTS: IProject[] = [
         thumbnail: '/projects/images/stockengine.png',
         longThumbnail: '/projects/images/stockengine.png',
         images: ['/projects/images/stockengine.png'],
-        sourceCode: '',
+        sourceCode: 'https://github.com/cyrilkups/StockInsightEngine',
         liveUrl: '',
         year: 2024,
         description: `StockInsightEngine is an interactive market analysis platform that allows users to explore a stock's performance, fundamentals, and risk profile in a single, streamlined interface. The goal was to create a central workspace where investors can move from raw price data to actionable insight without switching between multiple tools.<br/><br/>
@@ -757,6 +755,16 @@ export const PROJECTS: IProject[] = [
 
 export const MY_EXPERIENCE: IExperience[] = [
     {
+        title: 'Incoming Software Engineering Intern',
+        company: '...',
+        duration: 'June 2027 - August 2027',
+    },
+    {
+        title: 'Open Source Contributor',
+        company: 'Google Comprehensive Rust',
+        duration: 'Oct 2026 - Present',
+    },
+    {
         title: 'Software Engineering Intern',
         company: 'Datadog ',
         duration: 'May 2026 - August 2026',
@@ -777,14 +785,14 @@ export const MY_EXPERIENCE: IExperience[] = [
         duration: 'May 2025 - Aug 2025',
     },
     {
-        title: 'Software Engineering Fellow',
-        company: 'Google',
-        duration: 'Oct 2024 - Jan 2025',
-    },
-    {
         title: 'Product Strategy Extern',
         company: 'PricewaterhouseCoopers',
         duration: 'Apr 2025 - Jul 2025',
+    },
+    {
+        title: 'Software Engineering Fellow',
+        company: 'Google',
+        duration: 'Oct 2024 - Jan 2025',
     },
     {
         title: 'Research Assistant',

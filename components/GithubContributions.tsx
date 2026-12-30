@@ -12,6 +12,8 @@ const LEVEL_COLORS = [
 
 const WEEKS = 52;
 const DAYS_PER_WEEK = 7;
+// The grid ends at the close of December, so the last 9 columns are Nov and Dec.
+const BUSY_WEEKS = 9;
 
 // Deterministic pseudo-random generator so the layout is stable across renders.
 function seededRandom(seed: number) {
@@ -26,12 +28,17 @@ function generateDummyContributions(): ContributionDay[] {
     for (let i = 0; i < totalDays; i++) {
         const roll = seededRandom(i + 1);
 
-        // Moderately active, closer to a realistic contribution graph.
+        // Moderately active, with a much busier November and December.
+        const isBusy = i >= totalDays - BUSY_WEEKS * DAYS_PER_WEEK;
+        const [none, low, medium, high] = isBusy
+            ? [0.08, 0.22, 0.46, 0.74]
+            : [0.57, 0.78, 0.91, 0.97];
+
         let level: ContributionDay['level'];
-        if (roll < 0.57) level = 0;
-        else if (roll < 0.78) level = 1;
-        else if (roll < 0.91) level = 2;
-        else if (roll < 0.97) level = 3;
+        if (roll < none) level = 0;
+        else if (roll < low) level = 1;
+        else if (roll < medium) level = 2;
+        else if (roll < high) level = 3;
         else level = 4;
 
         days.push({ level });

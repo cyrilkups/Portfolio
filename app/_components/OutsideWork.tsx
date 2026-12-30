@@ -2,7 +2,7 @@
 
 import SectionTitle from '@/components/SectionTitle';
 import InterestCard from '@/components/InterestCard';
-import { Trophy, Waves, Music, Cpu, Coffee, Plane } from 'lucide-react';
+import { Trophy, Waves, Music, Cpu, Coffee, Plane, CircleDot } from 'lucide-react';
 import { OUTSIDE_WORK_INTERESTS } from '@/lib/portfolio-content';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
@@ -17,6 +17,7 @@ const ICONS = {
     cpu: Cpu,
     coffee: Coffee,
     plane: Plane,
+    'circle-dot': CircleDot,
 };
 
 export default function OutsideWork() {
